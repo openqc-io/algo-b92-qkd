@@ -1,0 +1,7 @@
+{
+  "slug": "b92-qkd",
+  "backend": "vortex-noiseless",
+  "shots": 1024,
+  "qubit_count": 8,
+  "notes": "Placeholder benchmarks. Replace with measured ideal-noiseless outcomes."
+}

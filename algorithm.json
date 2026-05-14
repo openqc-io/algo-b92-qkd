@@ -1,0 +1,41 @@
+{
+  "slug": "b92-qkd",
+  "name": "B92 Quantum Key Distribution",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Simulate the B92 QKD protocol (Bennett, 1992). A simplified version of BB84 using only 2 non-orthogonal states (|0> and |+>) instead of 4. Bob's conclusive measurements yield key bits. Simpler but lower key rate than BB84.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "cryptography"
+  ],
+  "techniques": [
+    "gate"
+  ],
+  "difficulty": "intermediate",
+  "computation_model": "gate",
+  "algorithm_type": "circuit",
+  "qubit_count": 8,
+  "tags": [
+    "qkd",
+    "cryptography",
+    "b92",
+    "quantum-communication",
+    "beginner"
+  ],
+  "metadata": {
+    "complexity_classical": "N/A",
+    "complexity_quantum": "O(n) qubits for n transmitted bits",
+    "year_introduced": 1992,
+    "references": [
+      "https://doi.org/10.1103/PhysRevLett.68.3121"
+    ]
+  },
+  "status": "coming-soon",
+  "blockers": [
+    "Runnable circuit / template implementation pending."
+  ]
+}
