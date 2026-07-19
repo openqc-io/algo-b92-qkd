@@ -34,8 +34,6 @@
       "https://doi.org/10.1103/PhysRevLett.68.3121"
     ]
   },
-  "status": "coming-soon",
-  "blockers": [
-    "Runnable circuit / template implementation pending."
-  ]
+  "status": "available",
+  "blockers": []
 }
