@@ -116,10 +116,12 @@ class AlgorithmTemplate:
                 if inferred != _ALICE_BITS[i]:
                     errors += count
 
-        sifted_fraction = (conclusive / transmissions) if transmissions else 0.0
-        qber = (errors / conclusive) if conclusive else 0.0
+        # No decodable data -> say so instead of reporting 0.0 metrics that
+        # could read as "perfect" (0 QBER) or "no signal" (0 sifted rate).
+        sifted_fraction = (conclusive / transmissions) if transmissions else None
+        qber = (errors / conclusive) if conclusive else (0.0 if transmissions else None)
 
-        return {
+        result = {
             "counts": counts,
             "total_shots": total_shots,
             "alice_bits": list(_ALICE_BITS),
@@ -132,12 +134,24 @@ class AlgorithmTemplate:
             "qber_conclusive": qber,
             "conclusive_by_position": conclusive_by_position,
             "malformed_shots": malformed,
-            "note": (
+        }
+        if transmissions == 0:
+            result["caveat"] = (
+                "Counts contained no decodable 8-bit outcomes, so the sifted "
+                "fraction and QBER could not be estimated from this result."
+            )
+        elif conclusive == 0:
+            result["caveat"] = (
+                "No conclusive outcomes were observed in this run, so "
+                "qber_conclusive is reported as 0.0 by convention but no key "
+                "bits were actually sifted."
+            )
+        result["note"] = (
                 "B92 keeps only conclusive outcomes: a '1' when Bob measures Z "
                 "reveals Alice's bit was 1 (|+>); a '1' when Bob measures X "
                 "(i.e. |->) reveals bit 0 (|0>). Ideal conclusive fraction is "
                 "25% of transmissions (vs 50% sifted in BB84). On a noiseless "
                 "simulator qber_conclusive should be 0; noise or an "
                 "eavesdropper raises it."
-            ),
-        }
+        )
+        return result
